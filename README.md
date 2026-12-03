@@ -52,7 +52,7 @@
 
 ---
 
-<img width="584" height="129" alt="image" src="https://github.com/user-attachments/assets/b7007049-2424-4daa-83c2-00c59786f32e" />
+<img width="584" height="429" alt="image" src="https://github.com/user-attachments/assets/b7007049-2424-4daa-83c2-00c59786f32e" />
 
 
 ## Установка и запуск
