@@ -1,0 +1,25 @@
+{
+  "name": "traveler-internet-store",
+  "version": "2.0.0",
+  "description": "Лабораторная работа №8: итоговый мини-проект — интернет-магазин туристических товаров на Express и SQLite",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "express",
+    "sqlite",
+    "internet-store",
+    "crud",
+    "pwa"
+  ],
+  "author": "Расулов Азизджон",
+  "license": "ISC",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
