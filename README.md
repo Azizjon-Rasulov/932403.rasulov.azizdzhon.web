@@ -114,5 +114,5 @@ node -v
 
 <img width="670" height="518" alt="image" src="https://github.com/user-attachments/assets/71641bee-0a65-46cb-bd00-e4884b2f02aa" />
 
-<img width="812" height="828" alt="image" src="https://github.com/user-attachments/assets/300bdf88-d1ea-4df5-b766-9596549246e2" />
+<img width="512" height="528" alt="image" src="https://github.com/user-attachments/assets/300bdf88-d1ea-4df5-b766-9596549246e2" />
 
