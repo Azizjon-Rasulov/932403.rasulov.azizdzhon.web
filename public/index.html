@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Персональный сайт путешественника с каталогом товаров на SQLite и возможностью управления товарами.">
+  <meta name="theme-color" content="#ad561c">
+  <title>Путешественник — персональный сайт и каталог товаров</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .projects-columns {
+      column-count: 2;
+      column-gap: 28px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <svg class="compass" width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <circle cx="26" cy="26" r="23" stroke="currentColor" stroke-width="2"/>
+        <path d="M26 10 L30 26 L26 42 L22 26 Z" fill="currentColor"/>
+        <circle cx="26" cy="26" r="2.5" fill="var(--cream)"/>
+      </svg>
+      <div class="identity">
+        <h1>Расулов Азизджон</h1>
+        <p class="role">О себе — путешественник и исследователь</p>
+      </div>
+      <button type="button" id="toggleThemeBtn" class="tool-btn theme-btn" aria-pressed="false">Тёмная тема</button>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Разделы страницы">
+    <ul class="nav-list">
+      <li><a href="#skills">Навыки</a></li>
+      <li><a href="#countries">Страны</a></li>
+      <li><a href="#progress">Прогресс</a></li>
+      <li><a href="#time">Время</a></li>
+      <li><a href="#products">Магазин</a></li>
+      <li><a href="#projects">Проекты</a></li>
+      <li><a href="#contact">Связь</a></li>
+      <li><a href="/about">Обо мне</a></li>
+    </ul>
+  </nav>
+
+  <div class="layout">
+    <main>
+      <p class="intro">
+        Люблю дороги, карты и языки — от подготовки маршрута до разговора с местными жителями.
+        Ниже — то, что помогает мне в путешествиях, и страны, которые я уже успел увидеть.
+      </p>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Навыки</h2>
+        <ul class="skill-cards">
+          <li class="skill-card">
+            <dl>
+              <div class="skill-row">
+                <dt>Навык</dt>
+                <dd>Навигация по карте</dd>
+              </div>
+              <div class="skill-row">
+                <dt>Уровень</dt>
+                <dd>90%</dd>
+              </div>
+            </dl>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 90%;"></div>
+            </div>
+          </li>
+          <li class="skill-card">
+            <dl>
+              <div class="skill-row">
+                <dt>Навык</dt>
+                <dd>Иностранные языки</dd>
+              </div>
+              <div class="skill-row">
+                <dt>Уровень</dt>
+                <dd>75%</dd>
+              </div>
+            </dl>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 75%;"></div>
+            </div>
+          </li>
+          <li class="skill-card">
+            <dl>
+              <div class="skill-row">
+                <dt>Навык</dt>
+                <dd>Фотография</dd>
+              </div>
+              <div class="skill-row">
+                <dt>Уровень</dt>
+                <dd>65%</dd>
+              </div>
+            </dl>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 65%;"></div>
+            </div>
+          </li>
+          <li class="skill-card">
+            <dl>
+              <div class="skill-row">
+                <dt>Навык</dt>
+                <dd>Выживание в дикой природе</dd>
+              </div>
+              <div class="skill-row">
+                <dt>Уровень</dt>
+                <dd>55%</dd>
+              </div>
+            </dl>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 55%;"></div>
+            </div>
+          </li>
+        </ul>
+
+        <h3 class="skills-subtitle">Мой список навыков</h3>
+        <div class="skills-controls">
+          <button type="button" id="addSkillBtn" class="tool-btn">Добавить навык</button>
+          <button type="button" id="clearSkillsBtn" class="tool-btn">Очистить навыки</button>
+          <button type="button" id="toggleSkillsBtn" class="tool-btn" aria-expanded="true" aria-controls="skillsBlock">Скрыть список навыков</button>
+        </div>
+        <div id="skillsBlock" class="skills-block">
+          <ul id="skillsList" class="skill-list"></ul>
+        </div>
+      </section>
+
+      <section id="countries" aria-labelledby="countries-title">
+        <h2 id="countries-title">Посещённые страны</h2>
+        <ol class="countries">
+          <li>Узбекистан</li>
+          <li>Турция</li>
+          <li>Казахстан</li>
+        </ol>
+      </section>
+
+      <section id="progress" aria-labelledby="progress-title">
+        <h2 id="progress-title">Статистика прогресса</h2>
+        <ul class="stats-grid">
+          <li class="stat-block">
+            <p class="stat-number">3</p>
+            <h3 class="stat-label">Страны</h3>
+          </li>
+          <li class="stat-block">
+            <p class="stat-number">9</p>
+            <h3 class="stat-label">Города</h3>
+          </li>
+          <li class="stat-block">
+            <p class="stat-number">240</p>
+            <h3 class="stat-label">Фото</h3>
+          </li>
+        </ul>
+      </section>
+
+      <section id="time" aria-labelledby="time-title">
+        <h2 id="time-title">Время и часовой пояс</h2>
+        <div class="clock">
+          <p class="clock-time" id="clockTime">--:--:--</p>
+          <p class="clock-zone"><span id="clockZone">—</span> · <span id="clockFormat">—</span></p>
+          <p class="clock-status" id="clockStatus" role="status"></p>
+        </div>
+        <button type="button" id="clockToggleBtn" class="tool-btn">Показать 12-часовой формат</button>
+        <p class="clock-hint">Время приходит с сервера: <code>GET /api/time</code></p>
+      </section>
+
+      <section id="products" class="store-section" aria-labelledby="products-title">
+        <div class="store-heading">
+          <div>
+            <p class="eyebrow">Снаряжение для путешествий</p>
+            <h2 id="products-title">Каталог товаров</h2>
+            <p>Выбирайте товары, находите нужное по названию и категории, смотрите остаток на складе.</p>
+          </div>
+          <button type="button" class="tool-btn cart-open-btn" id="openCartBtn">
+            Корзина <span id="cartCount" class="cart-count">0</span>
+          </button>
+        </div>
+
+        <div class="store-layout">
+          <aside class="store-filters" aria-label="Фильтры каталога">
+            <h3>Фильтры</h3>
+            <form id="storeFilterForm" class="store-filter-form" novalidate>
+              <div class="field">
+                <label for="storeSearch">Поиск по названию</label>
+                <input id="storeSearch" name="search" type="search" maxlength="100" placeholder="Например, компас">
+              </div>
+              <div class="field">
+                <label for="storeCategory">Категория</label>
+                <select id="storeCategory" name="categoryId">
+                  <option value="">Все категории</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="storeMinPrice">Цена от, ₽</label>
+                <input id="storeMinPrice" name="minPrice" type="number" min="0" step="0.01" placeholder="0">
+              </div>
+              <div class="field">
+                <label for="storeMaxPrice">Цена до, ₽</label>
+                <input id="storeMaxPrice" name="maxPrice" type="number" min="0" step="0.01" placeholder="Без ограничения">
+              </div>
+              <button type="submit" class="tool-btn">Показать товары</button>
+              <button type="button" class="tool-btn secondary-btn" id="resetStoreFilters">Сбросить фильтры</button>
+            </form>
+            <p class="filter-hint">Фильтры применяются на сервере с помощью SQL-запроса.</p>
+          </aside>
+
+          <div class="store-content">
+            <div class="store-toolbar">
+              <p id="storeStatus" class="products-status" role="status" aria-live="polite">Загрузка каталога...</p>
+              <label class="per-page-control" for="perPageSelect">На странице
+                <select id="perPageSelect">
+                  <option value="6" selected>6</option>
+                  <option value="9">9</option>
+                  <option value="12">12</option>
+                </select>
+              </label>
+            </div>
+            <div id="productGrid" class="product-grid" aria-live="polite">
+              <p>Загрузка товаров...</p>
+            </div>
+            <nav id="productPagination" class="pagination" aria-label="Страницы каталога"></nav>
+          </div>
+        </div>
+
+        <details class="store-admin-panel">
+          <summary>Управление каталогом: добавить товар</summary>
+          <form id="addStoreProductForm" class="product-form" novalidate>
+            <div class="product-fields">
+              <div class="field">
+                <label for="newProductName">Название</label>
+                <input id="newProductName" name="name" type="text" maxlength="150" required>
+              </div>
+              <div class="field">
+                <label for="newProductCategory">Категория</label>
+                <select id="newProductCategory" name="category_id" required></select>
+              </div>
+              <div class="field">
+                <label for="newProductPrice">Цена, ₽</label>
+                <input id="newProductPrice" name="price" type="number" min="0" step="0.01" required>
+              </div>
+              <div class="field">
+                <label for="newProductStock">Остаток на складе</label>
+                <input id="newProductStock" name="stock" type="number" min="0" step="1" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="newProductDescription">Описание</label>
+              <textarea id="newProductDescription" name="description" rows="3" maxlength="2000" placeholder="Кратко опишите товар"></textarea>
+            </div>
+            <button type="submit" class="tool-btn">Добавить товар</button>
+            <p id="addStoreProductStatus" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </details>
+
+        <details class="store-admin-panel category-admin-panel">
+          <summary>Управление категориями: добавить категорию</summary>
+          <form id="addCategoryForm" class="category-add-form" novalidate>
+            <div class="field">
+              <label for="newCategoryName">Название категории</label>
+              <input id="newCategoryName" name="name" type="text" maxlength="60" required placeholder="Например, Аксессуары">
+            </div>
+            <button type="submit" class="tool-btn">Добавить категорию</button>
+            <p id="categoryFormStatus" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <div id="categoryAdminList" class="category-admin-list"></div>
+        </details>
+      </section>
+
+      <dialog id="productDialog" class="store-dialog" aria-labelledby="productDialogTitle">
+        <div class="dialog-header">
+          <h2 id="productDialogTitle">Карточка товара</h2>
+          <button type="button" class="dialog-close" data-close-dialog="productDialog" aria-label="Закрыть окно">×</button>
+        </div>
+        <div id="productDialogContent" class="dialog-content"></div>
+      </dialog>
+
+      <dialog id="cartDialog" class="store-dialog cart-dialog" aria-labelledby="cartDialogTitle">
+        <div class="dialog-header">
+          <h2 id="cartDialogTitle">Корзина</h2>
+          <button type="button" class="dialog-close" data-close-dialog="cartDialog" aria-label="Закрыть окно">×</button>
+        </div>
+        <div id="cartDialogContent" class="dialog-content"></div>
+      </dialog>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Проекты</h2>
+        <div class="projects-columns">
+          <article class="project-item">
+            <h3>Дневник маршрутов</h3>
+            <p>Веду записи о каждом городе: транспорт, жильё, находки для бюджетных поездок.</p>
+          </article>
+          <article class="project-item">
+            <h3>Карта троп</h3>
+            <p>Отмечаю на карте пешие маршруты и смотровые точки, проверенные лично.</p>
+          </article>
+          <article class="project-item">
+            <h3>Разговорник</h3>
+            <p>Собираю полезные фразы на языках стран, которые планирую посетить.</p>
+          </article>
+          <article class="project-item">
+            <h3>Фотоархив</h3>
+            <p>Систематизирую снимки по странам и годам, чтобы не потерять воспоминания.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Связаться со мной</h2>
+        <form class="feedback" action="#" method="post">
+          <div class="field">
+            <label for="nameInput">Имя</label>
+            <input type="text" id="nameInput" name="username" placeholder="Введите ваше имя">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="usermail" placeholder="example@mail.ru">
+          </div>
+          <div class="field">
+            <label for="message">Сообщение</label>
+            <textarea id="message" name="usermessage" rows="5" placeholder="Напишите здесь свой текст..."></textarea>
+          </div>
+          <button type="submit" style="font-size: 16px;">Отправить</button>
+        </form>
+      </section>
+    </main>
+
+    <aside class="sidebar" aria-labelledby="city-title">
+      <span class="badge" aria-hidden="true">&#9992;</span>
+      <img src="https://obzor.city/data/images/news_2024/09/aero_autumn/7.jpg" alt="Фото прекраснейшего Томска" width="150" height="150">
+      <h2 id="city-title">Любимый город</h2>
+      <p class="city-name">Томск</p>
+      <p class="city-note">Место, куда возвращаюсь между поездками.</p>
+      <p class="city-link"><a href="https://ru.wikipedia.org/wiki/Томск" target="_blank" rel="noopener noreferrer">Подробнее о Томске</a></p>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Расулов Азизджон. Все права защищены.</p>
+  </footer>
+
+  <script src="/script.js" defer></script>
+  <script src="/dom.js" defer></script>
+  <script src="/clock.js" defer></script>
+  <script src="/products.js" defer></script>
+  <script src="/pwa.js" defer></script>
+</body>
+</html>
