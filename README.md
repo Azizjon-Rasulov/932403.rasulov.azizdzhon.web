@@ -51,7 +51,7 @@
 - Установленный **Node.js** (рекомендуется версия 18 или выше).
 
 ---
-
+## Пример отображения времени
 <img width="884" height="429" alt="image" src="https://github.com/user-attachments/assets/b7007049-2424-4daa-83c2-00c59786f32e" />
 
 
